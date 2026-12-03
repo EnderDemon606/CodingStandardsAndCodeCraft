@@ -18,6 +18,6 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Check inputs
-        if (spawnObject.WasPressedThisFrame()) Instantiate(objectPrefab);
+        if (spawnObject.WasPressedThisFrame()) Instantiate(objectPrefab, new Vector3(0f, 0f, 0f), transform.rotation, transform);
     }
 }

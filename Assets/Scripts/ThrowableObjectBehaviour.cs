@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class SCR_OldSwordPrefab : MonoBehaviour
+public class ThrowableObject : MonoBehaviour
 {
     // Components
     private Material myMaterial;
@@ -9,7 +9,6 @@ public class SCR_OldSwordPrefab : MonoBehaviour
 
     // Adjustable variables
     [SerializeField] private float rotateSpeed;
-    [SerializeField] private bool charged;
 
     // Unadjustable variables
     private float targetZAngle;
@@ -53,7 +52,7 @@ public class SCR_OldSwordPrefab : MonoBehaviour
         // Calculate rotation distance
         float zRotationDistance = targetZAngle - currentZAngle;
 
-        float appliedZRotation = zRotationDistance / rotateSpeed;
+        float appliedZRotation = zRotationDistance * rotateSpeed;
 
         // Apply rotation
         transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + appliedZRotation);
