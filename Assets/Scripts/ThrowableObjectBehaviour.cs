@@ -62,7 +62,10 @@ public class ThrowableObject : MonoBehaviour
         {
             fadeTime -= Time.deltaTime;
 
-            if (fadeTime <= 0) Destroy(gameObject);
+            if (fadeTime <= 0)
+            {
+                GameManager.DestroyObject(gameObject);
+            }
 
             else
             {
