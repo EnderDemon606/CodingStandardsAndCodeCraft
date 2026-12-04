@@ -19,6 +19,9 @@ public class ThrowableObject : MonoBehaviour
 
     void Start()
     {
+        // Subscribe update function
+        GameManager.onGameUpdate += OnUpdate;
+
         // Retrieve components
         myMaterial = GetComponentInChildren<SpriteRenderer>().material;
 
@@ -43,7 +46,7 @@ public class ThrowableObject : MonoBehaviour
         myAnimator.Play("Throw");
     }
 
-    void FixedUpdate()
+    void OnUpdate()
     {
         // Retrieve current angle
         float currentZAngle = transform.rotation.eulerAngles.z;
@@ -52,7 +55,7 @@ public class ThrowableObject : MonoBehaviour
         // Calculate rotation distance
         float zRotationDistance = targetZAngle - currentZAngle;
 
-        float appliedZRotation = zRotationDistance * rotateSpeed;
+        float appliedZRotation = zRotationDistance * rotateSpeed * Time.deltaTime;
 
         // Apply rotation
         transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + appliedZRotation);
@@ -62,10 +65,7 @@ public class ThrowableObject : MonoBehaviour
         {
             fadeTime -= Time.deltaTime;
 
-            if (fadeTime <= 0)
-            {
-                GameManager.DestroyObject(gameObject);
-            }
+            if (fadeTime <= 0) DestroyProjectile();
 
             else
             {
@@ -82,5 +82,15 @@ public class ThrowableObject : MonoBehaviour
         fadeOut = true;
         this.fadeTime = fadeTime;
         fadeDuration = fadeTime;
+    }
+
+    // Destroy object
+    private void DestroyProjectile()
+    {
+        // Unsubscribe update
+        GameManager.onGameUpdate -= OnUpdate;
+
+        // Destroy object
+        GameManager.DestroyObject(gameObject);
     }
 }

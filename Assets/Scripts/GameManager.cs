@@ -17,11 +17,17 @@ public class GameManager : MonoBehaviour
     public delegate void OnInstantiate();
     public static OnInstantiate onInstantiate;
 
+    public delegate void OnUpdate();
+    public static event OnUpdate onGameUpdate;
+
     // ------------------------------------------------------------------------------------------------
     // Scene management
     // ------------------------------------------------------------------------------------------------
 
-    // Scene objects list management
+    // Time management
+    private void Update() { if (onGameUpdate != null) onGameUpdate.Invoke(); }
+
+    // Scene objects management
     public static void InstantiateObject(GameObject obj, Transform parent, Vector3 position, Quaternion rotation)
     {
         GameObject instantiatedObj = Instantiate(obj, position, rotation, parent);
@@ -36,10 +42,12 @@ public class GameManager : MonoBehaviour
         Destroy(obj);
     }
 
+    // Subscribe functions
     public static void SubscribeToScene(GameObject obj) { sceneObjects.Add(obj); }
     public static void UnsubscribeToScene(GameObject obj) { sceneObjects.Remove(obj); }
 
-    public static GameObject FindGameObject(string name)
+    // List search functions
+    public static GameObject FindSceneObject(string name)
     {
         GameObject returnValue = null;
         bool isDuplicate = false;
@@ -65,6 +73,11 @@ public class GameManager : MonoBehaviour
 
         return returnValue;
     }
+
+    public static List<GameObject> GetSceneObjectList() { return sceneObjects; }
+
+    // Clear list
+    private void OnApplicationQuit() { sceneObjects.Clear(); }
 
     // ------------------------------------------------------------------------------------------------
     // Remaining functions

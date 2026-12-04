@@ -7,9 +7,19 @@
             "id": "df70fa95-8a34-4494-b137-73ab6b9c7d37",
             "actions": [
                 {
-                    "name": "SpawnObject",
+                    "name": "PlayerThrow",
                     "type": "Button",
                     "id": "5f35d4f4-0b15-4969-b881-75d4bb479b46",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "TestButton",
+                    "type": "Button",
+                    "id": "334e3f11-2543-4c44-b38f-a9be704cdc82",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -25,7 +35,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "SpawnObject",
+                    "action": "PlayerThrow",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "199de6c2-25b4-4c70-88e6-117d9582f1e4",
+                    "path": "<Mouse>/forwardButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TestButton",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

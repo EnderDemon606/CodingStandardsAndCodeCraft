@@ -1,10 +1,9 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
-    // Input
-    private InputAction spawnObject;
+    // Components
     private Transform projectileParentTransform;
 
     // Objects
@@ -13,19 +12,23 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         // Get components
-        projectileParentTransform = GameManager.FindGameObject("ProjectileManager").transform;
+        projectileParentTransform = GameManager.FindSceneObject("ProjectileManager").transform;
 
         // Bind inputs
-        spawnObject = InputSystem.actions.FindAction("SpawnObject");
+        InputManager.onPlayerThrow += OnPlayerThrow;
+
+        // Subscribe update function
+        GameManager.onGameUpdate += OnUpdate;
     }
 
-    void Update()
+    void OnUpdate()
     {
-        // Check inputs
-        if (spawnObject.WasPressedThisFrame())
-        {
-            // Instantiate projectile
-            GameManager.InstantiateObject(objectPrefab, projectileParentTransform, transform.position, transform.rotation);
-        }
+
+    }
+
+    void OnPlayerThrow()
+    {
+        // Instantiate projectile
+        GameManager.InstantiateObject(objectPrefab, projectileParentTransform, transform.position, transform.rotation);
     }
 }
