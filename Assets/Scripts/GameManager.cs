@@ -4,8 +4,29 @@ using System.Collections.Generic;
 public class GameManager : MonoBehaviour
 {
     // ------------------------------------------------------------------------------------------------
+    // Duplication check
+    // ------------------------------------------------------------------------------------------------
+
+    private static GameManager instance;
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Debug.LogError("Multiple GameManager instances detected, duplicate interation destroyed");
+
+            Destroy(gameObject);
+        }
+
+        instance = this;
+    }
+
+    // ------------------------------------------------------------------------------------------------
     // Declarations
     // ------------------------------------------------------------------------------------------------
+
+    // Adjustable variables
+    [SerializeField] public static int playerHp;
 
     // Variables
     public static float score { get; private set; }
@@ -19,6 +40,10 @@ public class GameManager : MonoBehaviour
 
     public delegate void OnUpdate();
     public static event OnUpdate onGameUpdate;
+
+    public delegate void OnPlayerInteraction();
+    public static OnPlayerInteraction onPlayerDamage;
+    public static OnPlayerInteraction onPlayerDeath;
 
     // ------------------------------------------------------------------------------------------------
     // Scene management
@@ -50,23 +75,20 @@ public class GameManager : MonoBehaviour
     public static GameObject FindSceneObject(string name)
     {
         GameObject returnValue = null;
-        bool isDuplicate = false;
 
         foreach (GameObject obj in sceneObjects)
         {
             if (obj.name == name)
             {
-                returnValue = obj;
-
-                if (isDuplicate)
+                if (returnValue != null)
                 {
-                    Debug.LogError("Multiple objects with target name found, use FindAllGameObjects instead");
+                    Debug.LogError("Multiple objects with target name found, only first selected instance sent"); // Function not added yet
 
-                    return null;
+                    break;
                 }
                 else
                 {
-                    isDuplicate = true;
+                    returnValue = obj;
                 }
             }
         }
@@ -84,5 +106,5 @@ public class GameManager : MonoBehaviour
     // ------------------------------------------------------------------------------------------------
 
     // Score add function
-    public static void AddScore(float value) { score += value; }
+    public static void AddScore(float amount) { score += amount; }
 }

@@ -87,10 +87,13 @@ public class ThrowableObject : MonoBehaviour
     // Destroy object
     private void DestroyProjectile()
     {
-        // Unsubscribe update
-        GameManager.onGameUpdate -= OnUpdate;
-
         // Destroy object
         GameManager.DestroyObject(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        // Unsubscribe from update
+        GameManager.onGameUpdate -= OnUpdate;
     }
 }

@@ -163,6 +163,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc730e3135efdbc4393a52fe2d76d802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  enableEnemySpawn: 1
+  spawnIntervalRange: {x: 1, y: 2}
+  spawnDistance: 5
+  enemyTargetPos: {x: 0, y: 0}
+  enemyPrefab: {fileID: 2633953693980273669, guid: a4379daccecaadf4984a1f3ddb865d64, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -309,28 +314,16 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 590653919}
-  - component: {fileID: 590653917}
+  - component: {fileID: 590653920}
   - component: {fileID: 590653918}
+  - component: {fileID: 590653922}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &590653917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 590653916}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9744f0ce7d6d134ea04cfeea0651735, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  objectPrefab: {fileID: 548535044453123826, guid: e856fed92e312ce489673e881d7c9f4a, type: 3}
 --- !u!212 &590653918
 SpriteRenderer:
   serializedVersion: 2
@@ -405,6 +398,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &590653920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590653916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e93ebaf87099ad14ca487dc4dccf8219, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerHp: 3
+--- !u!58 &590653922
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590653916}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.1
 --- !u!1 &704816034
 GameObject:
   m_ObjectHideFlags: 0
@@ -449,6 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248041e8f3552574c951d560646d435f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  objectPrefab: {fileID: 548535044453123826, guid: e856fed92e312ce489673e881d7c9f4a, type: 3}
 --- !u!1 &1709868421
 GameObject:
   m_ObjectHideFlags: 0
