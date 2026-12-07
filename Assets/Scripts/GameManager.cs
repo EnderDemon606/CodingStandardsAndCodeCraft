@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
     // Adjustable variables
     [SerializeField] public static int playerHp;
 
-    // Variables
+    // Unadjustable variables
     public static float score { get; private set; }
 
     // Object list

@@ -3,19 +3,36 @@ using UnityEngine.InputSystem;
 
 public class ThrowableObject : MonoBehaviour
 {
-    // Components
-    private Material myMaterial;
-    private Animator myAnimator;
-
     // Adjustable variables
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float animationSpeed; // Tied to lifespan
     [SerializeField] private float rotateSpeed;
 
     // Unadjustable variables
     private float targetZAngle;
-    private bool fadeOut;
     private float fadeTime;
     private float fadeDuration;
     private Vector3 targetPos;
+
+    // Components
+    private Material myMaterial;
+    private Animator myAnimator;
+    private Collider2D myCollider;
+
+    // Projectile state
+    enum projectileState
+    {
+        instantiating,
+        throwing,
+        fading
+    }
+    projectileState state;
+
+    // Events
+    protected delegate void OnObjectAction();
+    protected event OnObjectAction onFadeStart;
+    protected event OnObjectAction onThrowStart;
+
 
     void Start()
     {
@@ -24,9 +41,10 @@ public class ThrowableObject : MonoBehaviour
 
         // Retrieve components
         myMaterial = GetComponentInChildren<SpriteRenderer>().material;
+        myCollider = GetComponentInChildren<Collider2D>();
 
         // Set values
-        fadeOut = false;
+        state = projectileState.instantiating;
 
         // Retrieve position
         Vector3 myPos = transform.position;
@@ -44,9 +62,39 @@ public class ThrowableObject : MonoBehaviour
         myAnimator = GetComponent<Animator>();
 
         myAnimator.Play("Throw");
+
+        // Set animation speed
+        myAnimator.speed = animationSpeed;
+
+        // Disable hitbox
+        myCollider.enabled = false;
     }
 
     void OnUpdate()
+    {
+        switch (state)
+        {
+            case projectileState.instantiating:
+                // Rotate object
+                RotateToTarget();
+
+                break;
+            case projectileState.throwing:
+                // Throw object
+                OnThrow(moveSpeed);
+
+                break;
+            case projectileState.fading:
+                // Throw object
+                OnThrow(moveSpeed);
+                // Fade object
+                OnFade();
+
+                break;
+        }
+    }
+
+    private void RotateToTarget()
     {
         // Retrieve current angle
         float currentZAngle = transform.rotation.eulerAngles.z;
@@ -58,33 +106,50 @@ public class ThrowableObject : MonoBehaviour
         float appliedZRotation = zRotationDistance * rotateSpeed * Time.deltaTime;
 
         // Apply rotation
-        transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + appliedZRotation);
+        Vector3 eulerAngles = transform.rotation.eulerAngles;
+        transform.rotation = Quaternion.Euler(eulerAngles.x, eulerAngles.y, eulerAngles.z + appliedZRotation);
+    }
 
-        // Check if fade is active
-        if (fadeOut)
+    protected virtual void OnFade()
+    {
+        // Update fade progress
+        fadeTime -= Time.deltaTime;
+
+        if (fadeTime <= 0) DestroyProjectile();
+
+        else
         {
-            fadeTime -= Time.deltaTime;
+            float progress = fadeTime / fadeDuration;
 
-            if (fadeTime <= 0) DestroyProjectile();
-
-            else
-            {
-                float progress = fadeTime / fadeDuration;
-
-                myMaterial.SetFloat("_Alpha", progress);
-            }
+            myMaterial.SetFloat("_Alpha", progress);
         }
     }
 
-    // Start fade transition
     public void StartFade(float fadeTime)
     {
-        fadeOut = true;
+        // Start fade transition
+        state = projectileState.fading;
         this.fadeTime = fadeTime;
         fadeDuration = fadeTime;
+
+        // Trigger event
+        if (onFadeStart != null) onFadeStart.Invoke();
     }
 
-    // Destroy object
+    public virtual void StartThrow()
+    {
+        // Enable movement
+        state = projectileState.throwing;
+
+        // Enable hitbox
+        myCollider.enabled = true;
+
+        // Trigger event
+        if (onThrowStart != null) onThrowStart.Invoke();
+    }
+
+    protected virtual void OnThrow(float moveSpeed) { }
+
     private void DestroyProjectile()
     {
         // Destroy object
