@@ -1,9 +1,15 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ProjectileManager : MonoBehaviour
 {
+    // Unadjustable variables
+    private int throwCount;
+    private int repeatAmount;
+
     // Objects
-    [SerializeField] private GameObject objectPrefab;
+    [SerializeField] private List<GameObject> objectPrefabs;
+    [SerializeField] private List<int> objectRepeatWeight;
 
     void Awake()
     {
@@ -13,6 +19,7 @@ public class ProjectileManager : MonoBehaviour
         // Bind inputs
         InputManager.onPlayerThrow += OnThrow;
     }
+
     private void OnDestroy()
     {
         // Unsubscribe from update
@@ -24,7 +31,25 @@ public class ProjectileManager : MonoBehaviour
 
     void OnThrow()
     {
+        // Check if current prefab repeats
+        if (repeatAmount > 0)
+        {
+            repeatAmount--;
+        }
+        else
+        {
+            throwCount++;
+            if (throwCount >= objectPrefabs.Count) throwCount = 0;
+
+            repeatAmount = objectRepeatWeight[throwCount];
+        }
+
+        // Select prefab
+        GameObject selectedPrefab;
+
+        selectedPrefab = objectPrefabs[throwCount];
+
         // Instantiate projectile
-        GameManager.InstantiateObject(objectPrefab, transform, transform.position, transform.rotation);
+        GameManager.InstantiateObject(selectedPrefab, transform, transform.position, transform.rotation);
     }
 }
