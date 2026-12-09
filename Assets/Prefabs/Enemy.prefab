@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e96927bfd791e9c48a8a13133a0c5243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  targetLocation: {x: 0, y: 0}
+  targetPos: {x: 0, y: 0}
   moveSpeed: 1
   health: 1
 --- !u!212 &2366732793337537015
@@ -101,7 +101,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3670835421683677749, guid: 5e13d59d3e225014299b58d3354efa74, type: 3}
+  m_Sprite: {fileID: -1852741511922378535, guid: d37a0ca115b8f40428d6f1569bc8661b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -146,7 +146,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_Radius: 0.175
 --- !u!50 &2406381616807697366
 Rigidbody2D:
   serializedVersion: 5

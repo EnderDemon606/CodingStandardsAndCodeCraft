@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - PlayerWeapon
+  - AmmoUIDisplay
+  - Object_Metal
   layers:
   - Default
   - TransparentFX

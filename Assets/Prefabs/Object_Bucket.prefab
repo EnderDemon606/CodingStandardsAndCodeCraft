@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6874504273872078815}
   m_Layer: 0
   m_Name: Object_Bucket
-  m_TagString: PlayerWeapon
+  m_TagString: Object_Metal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

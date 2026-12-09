@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class EnemyBehaviour : MonoBehaviour
 {
@@ -43,6 +44,10 @@ public class EnemyBehaviour : MonoBehaviour
 
     private void OnUpdate()
     {
+        // Point to target position
+        RotateObject();
+
+        // State machine
         switch (state)
         {
             case EnemyState.Active:
@@ -109,5 +114,16 @@ public class EnemyBehaviour : MonoBehaviour
     {
         // Unsubscribe from update
         GameManager.onGameUpdate -= OnUpdate;
+    }
+
+    private void RotateObject()
+    {
+        // Source: https://discussions.unity.com/t/how-do-i-rotate-a-2d-object-to-face-another-object/187072
+        Vector3 objectPos = transform.position;
+        targetPos.x = targetPos.x - objectPos.x;
+        targetPos.y = targetPos.y - objectPos.y;
+
+        float angle = Mathf.Atan2(targetPos.y, targetPos.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle + 90f));
     }
 }

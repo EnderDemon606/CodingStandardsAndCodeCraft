@@ -161,4 +161,9 @@ public class ThrowableObject : MonoBehaviour
         // Unsubscribe from update
         GameManager.onGameUpdate -= OnUpdate;
     }
+
+    public Sprite GetSprite()
+    {
+        return GetComponentInChildren<SpriteRenderer>().sprite;
+    }
 }

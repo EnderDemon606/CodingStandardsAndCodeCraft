@@ -52,7 +52,7 @@ public class EnemyManager : MonoBehaviour
     {
         // Select random spawn position
         Vector2 randomPos = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f));
-        if (randomPos == Vector2.zero) randomPos = new Vector2(0, 0.1f);
+        if (randomPos == enemyTargetPos) randomPos = enemyTargetPos + new Vector2(0, 0.1f);
 
         // Set position to selected distance
         float targetDis = Mathf.Sqrt(Mathf.Pow(randomPos.x, 2) + Mathf.Pow(randomPos.y, 2));

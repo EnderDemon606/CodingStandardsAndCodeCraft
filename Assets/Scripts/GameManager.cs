@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.U2D;
 
 public class GameManager : MonoBehaviour
 {
@@ -53,11 +54,13 @@ public class GameManager : MonoBehaviour
     private void Update() { if (onGameUpdate != null) onGameUpdate.Invoke(); }
 
     // Scene objects management
-    public static void InstantiateObject(GameObject obj, Transform parent, Vector3 position, Quaternion rotation)
+    public static GameObject InstantiateObject(GameObject obj, Transform parent, Vector3 position, Quaternion rotation)
     {
         GameObject instantiatedObj = Instantiate(obj, position, rotation, parent);
 
         SubscribeToScene(instantiatedObj);
+
+        return instantiatedObj;
     }
 
     public static void DestroyObject(GameObject obj)
@@ -72,17 +75,17 @@ public class GameManager : MonoBehaviour
     public static void UnsubscribeToScene(GameObject obj) { sceneObjects.Remove(obj); }
 
     // List search functions
-    public static GameObject FindSceneObject(string name)
+    public static GameObject FindSceneObject(string tag)
     {
         GameObject returnValue = null;
 
         foreach (GameObject obj in sceneObjects)
         {
-            if (obj.name == name)
+            if (obj.tag == tag)
             {
                 if (returnValue != null)
                 {
-                    Debug.LogError("Multiple objects with target name found, only first selected instance sent"); // Function not added yet
+                    Debug.LogError("Multiple objects with target tag found, only first selected instance sent");
 
                     break;
                 }
@@ -92,6 +95,8 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+
+        if (returnValue == null) Debug.LogError("No instance with tag " + tag + " subscribed to current scene");
 
         return returnValue;
     }
@@ -107,4 +112,15 @@ public class GameManager : MonoBehaviour
 
     // Score add function
     public static void AddScore(float amount) { score += amount; }
+
+    // Ammo display functions
+    public static void SetDisplayMaxAmmo(int value)
+    {
+        FindSceneObject("AmmoUIDisplay").GetComponent<AmmoDisplay>().SetMaxAmmo(value);
+    }
+
+    public static void ReloadAmmoDisplay(List<Sprite> spriteList)
+    {
+        FindSceneObject("AmmoUIDisplay").GetComponent<AmmoDisplay>().ReloadDisplay(spriteList);
+    }
 }

@@ -13,10 +13,15 @@ public class SpoonObject : ThrowableObject
         myTrailRenderer.enabled = false;
 
         // Subscribe trail enable function
-        onThrowStart += EnableTrail;;
+        onThrowStart += EnableTrail;
     }
 
-    private void EnableTrail() { myTrailRenderer.enabled = true; }
+    private void EnableTrail() { 
+
+        // Enable trail
+        myTrailRenderer.enabled = true;
+        onThrowStart -= EnableTrail;
+    }
 
     protected override void OnThrow(float moveSpeed)
     {
