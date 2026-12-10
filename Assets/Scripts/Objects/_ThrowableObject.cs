@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class ThrowableObject : MonoBehaviour
 {
+    // Tags (infuences what upgrades funtion on the projectile)
+    [SerializeField] private List<ProjectileManager.ThrowableObjectTags> tags;
+
     // Adjustable variables
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float animationSpeed; // Tied to lifespan
-    [SerializeField] private float rotateSpeed;
+    [SerializeField] public float moveSpeed;
+    [SerializeField] public float animationSpeed; // Tied to lifespan
+    [SerializeField] public float rotateSpeed;
 
     // Unadjustable variables
     private float targetZAngle;
@@ -20,13 +24,13 @@ public class ThrowableObject : MonoBehaviour
     private Collider2D myCollider;
 
     // Projectile state
-    enum projectileState
+    enum ProjectileState
     {
         instantiating,
         throwing,
         fading
     }
-    projectileState state;
+    ProjectileState state;
 
     // Events
     protected delegate void OnObjectAction();
@@ -44,7 +48,7 @@ public class ThrowableObject : MonoBehaviour
         myCollider = GetComponentInChildren<Collider2D>();
 
         // Set values
-        state = projectileState.instantiating;
+        state = ProjectileState.instantiating;
 
         // Retrieve position
         Vector3 myPos = transform.position;
@@ -74,17 +78,17 @@ public class ThrowableObject : MonoBehaviour
     {
         switch (state)
         {
-            case projectileState.instantiating:
+            case ProjectileState.instantiating:
                 // Rotate object
                 RotateToTarget();
 
                 break;
-            case projectileState.throwing:
+            case ProjectileState.throwing:
                 // Throw object
                 OnThrow(moveSpeed);
 
                 break;
-            case projectileState.fading:
+            case ProjectileState.fading:
                 // Throw object
                 OnThrow(moveSpeed);
                 // Fade object
@@ -128,7 +132,7 @@ public class ThrowableObject : MonoBehaviour
     public void StartFade(float fadeTime)
     {
         // Start fade transition
-        state = projectileState.fading;
+        state = ProjectileState.fading;
         this.fadeTime = fadeTime;
         fadeDuration = fadeTime;
 
@@ -139,7 +143,7 @@ public class ThrowableObject : MonoBehaviour
     public virtual void StartThrow()
     {
         // Enable movement
-        state = projectileState.throwing;
+        state = ProjectileState.throwing;
 
         // Enable hitbox
         myCollider.enabled = true;
@@ -162,8 +166,7 @@ public class ThrowableObject : MonoBehaviour
         GameManager.onGameUpdate -= OnUpdate;
     }
 
-    public Sprite GetSprite()
-    {
-        return GetComponentInChildren<SpriteRenderer>().sprite;
-    }
+    public Sprite GetSprite() { return GetComponentInChildren<SpriteRenderer>().sprite; }
+
+    public List<ProjectileManager.ThrowableObjectTags> GetTags() { return tags; }
 }

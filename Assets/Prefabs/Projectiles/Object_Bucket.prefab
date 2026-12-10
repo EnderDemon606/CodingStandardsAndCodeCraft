@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1680b25bdd75f304eb6e1b2d0252f6f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BucketObject
+  tags: 0000000001000000
   moveSpeed: 5
   animationSpeed: 1
   rotateSpeed: 3
@@ -99,7 +100,7 @@ Transform:
   m_GameObject: {fileID: 7526340277570614522}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

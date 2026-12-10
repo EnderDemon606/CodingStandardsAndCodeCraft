@@ -20,6 +20,17 @@ public class ProjectileManager : MonoBehaviour
     // Ammo list
     private List<GameObject> loadedAmmo;
 
+    // Projectile tags (decide what buffs apply to projectiles)
+    public enum ThrowableObjectTags
+    {
+        metal,
+        container
+        // Add new tags at the bottom, doing otherwise will shuffle tags on existing objects
+    }
+
+    // Active buffs
+    [SerializeField] private List<GameObject> activeBuffs;
+
     void Awake()
     {
         // Subscribe to scene
@@ -103,7 +114,21 @@ public class ProjectileManager : MonoBehaviour
             // Throw loaded ammo
             GameObject selectedPrefab = loadedAmmo[0];
 
-            GameManager.InstantiateObject(selectedPrefab, transform, transform.position, transform.rotation);
+            GameObject instantiatedObj = GameManager.InstantiateObject(selectedPrefab, transform, transform.position, transform.rotation);
+
+            // Apply projectile buffs
+            foreach (GameObject buff in activeBuffs)
+            {
+                foreach (ThrowableObjectTags buffTag in buff.GetComponent<ProjectileBuff>().GetApplicableTags())
+                {
+                    if (selectedPrefab.GetComponent<ThrowableObject>().GetTags().Contains(buffTag))
+                    {
+                        // Apply buff to projectile
+                        Instantiate(buff, instantiatedObj.transform);
+                        break;
+                    }
+                }
+            }
 
             // Remove ammo from lists
             loadedAmmo.RemoveAt(0);
@@ -114,6 +139,7 @@ public class ProjectileManager : MonoBehaviour
 
     private void ReloadAmmoUI()
     {
+        // Reload ammo UI
         List<Sprite> spriteList = new List<Sprite>();
 
         foreach (GameObject ammo in loadedAmmo)
