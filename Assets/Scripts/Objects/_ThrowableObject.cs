@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-public class ThrowableObject : MonoBehaviour
+public abstract class ThrowableObject : MonoBehaviour
 {
     // Tags (infuences what upgrades funtion on the projectile)
     [SerializeField] private List<ProjectileManager.ThrowableObjectTags> tags;
@@ -11,6 +11,7 @@ public class ThrowableObject : MonoBehaviour
     [SerializeField] public float moveSpeed;
     [SerializeField] public float animationSpeed; // Tied to lifespan
     [SerializeField] public float rotateSpeed;
+    [SerializeField] public bool useOriginalStartPos;
 
     // Unadjustable variables
     private float targetZAngle;
@@ -36,6 +37,7 @@ public class ThrowableObject : MonoBehaviour
     protected delegate void OnObjectAction();
     protected event OnObjectAction onFadeStart;
     protected event OnObjectAction onThrowStart;
+    protected event OnObjectAction onHit;
 
 
     void Start()
@@ -53,6 +55,9 @@ public class ThrowableObject : MonoBehaviour
         // Retrieve position
         Vector3 myPos = transform.position;
 
+        // Set renderer position
+        if (!useOriginalStartPos) transform.Find("Renderer").localPosition = new Vector3(1f / transform.localScale.x, 0f, 0f);
+
         // Calculate rotation angle
         Vector2 mousePos = Mouse.current.position.ReadValue();
         targetPos = Camera.main.ScreenToWorldPoint(mousePos);
@@ -67,15 +72,21 @@ public class ThrowableObject : MonoBehaviour
 
         myAnimator.Play("Throw");
 
-        // Set animation speed
-        myAnimator.speed = animationSpeed;
-
         // Disable hitbox
         myCollider.enabled = false;
+
+        // Setup special projectile properties
+        OnSetup();
     }
+
+    protected virtual void OnSetup() { }
 
     void OnUpdate()
     {
+        // Set animation speed
+        if (myAnimator.speed != animationSpeed) myAnimator.speed = animationSpeed;
+
+        // Switch states
         switch (state)
         {
             case ProjectileState.instantiating:
@@ -107,7 +118,7 @@ public class ThrowableObject : MonoBehaviour
         // Calculate rotation distance
         float zRotationDistance = targetZAngle - currentZAngle;
 
-        float appliedZRotation = zRotationDistance * rotateSpeed * Time.deltaTime;
+        float appliedZRotation = zRotationDistance * rotateSpeed * animationSpeed * Time.deltaTime;
 
         // Apply rotation
         Vector3 eulerAngles = transform.rotation.eulerAngles;
@@ -133,8 +144,8 @@ public class ThrowableObject : MonoBehaviour
     {
         // Start fade transition
         state = ProjectileState.fading;
-        this.fadeTime = fadeTime;
-        fadeDuration = fadeTime;
+        this.fadeTime = fadeTime / animationSpeed;
+        fadeDuration = fadeTime / animationSpeed;
 
         // Trigger event
         if (onFadeStart != null) onFadeStart.Invoke();
@@ -152,7 +163,9 @@ public class ThrowableObject : MonoBehaviour
         if (onThrowStart != null) onThrowStart.Invoke();
     }
 
-    protected virtual void OnThrow(float moveSpeed) { }
+    protected abstract void OnThrow(float moveSpeed);
+
+    public void OnHit() { if (onHit != null) onHit.Invoke(); }
 
     private void DestroyProjectile()
     {
@@ -164,7 +177,11 @@ public class ThrowableObject : MonoBehaviour
     {
         // Unsubscribe from update
         GameManager.onGameUpdate -= OnUpdate;
+
+        OnClassDestroy();
     }
+
+    protected virtual void OnClassDestroy() { }
 
     public Sprite GetSprite() { return GetComponentInChildren<SpriteRenderer>().sprite; }
 

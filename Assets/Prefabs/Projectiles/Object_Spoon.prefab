@@ -50,6 +50,7 @@ MonoBehaviour:
   moveSpeed: 3
   animationSpeed: 0.5
   rotateSpeed: 3
+  useOriginalStartPos: 1
 --- !u!95 &6874504273872078815
 Animator:
   serializedVersion: 7

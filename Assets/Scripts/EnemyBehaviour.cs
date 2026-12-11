@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class EnemyBehaviour : MonoBehaviour
 {
@@ -80,20 +79,25 @@ public class EnemyBehaviour : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Damage player if collision with player activates
-        if (collision.transform.tag == "Player")
+        if (state == EnemyState.Active)
         {
-            GameManager.onPlayerDamage.Invoke();
+            // Damage player if collision with player activates
+            if (collision.transform.tag == "Player")
+            {
+                GameManager.onPlayerDamage.Invoke();
 
-            StartEnemyDeath();
-        }
+                StartEnemyDeath();
+            }
 
-        // Damage enemy if collision with player weapon activates
-        if (collision.transform.tag == "PlayerWeapon")
-        {
-            health -= 1;
+            // Damage enemy if collision with player weapon activates
+            if (collision.transform.tag == "PlayerWeapon")
+            {
+                health -= 1;
 
-            if (health <= 0) StartEnemyDeath();
+                if (health <= 0) StartEnemyDeath();
+
+                collision.transform.parent.GetComponent<ThrowableObject>().OnHit();
+            }
         }
     }
 

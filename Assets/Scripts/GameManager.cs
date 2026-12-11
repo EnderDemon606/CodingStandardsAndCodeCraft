@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.U2D;
 
 public class GameManager : MonoBehaviour
 {
@@ -31,6 +30,7 @@ public class GameManager : MonoBehaviour
 
     // Unadjustable variables
     public static float score { get; private set; }
+    private float oldDeltaTime;
 
     // Object list
     private static List<GameObject> sceneObjects = new List<GameObject>();
@@ -51,7 +51,13 @@ public class GameManager : MonoBehaviour
     // ------------------------------------------------------------------------------------------------
 
     // Time management
-    private void Update() { if (onGameUpdate != null) onGameUpdate.Invoke(); }
+    private void Update()
+    {
+        if (Time.deltaTime != oldDeltaTime) // Prevent the game from invoking update multiple times per frame
+            if (onGameUpdate != null) onGameUpdate.Invoke();
+
+        oldDeltaTime = Time.deltaTime;
+    }
 
     // Scene objects management
     public static GameObject InstantiateObject(GameObject obj, Transform parent, Vector3 position, Quaternion rotation)

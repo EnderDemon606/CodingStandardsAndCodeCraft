@@ -49,7 +49,8 @@ MonoBehaviour:
   tags: 0000000001000000
   moveSpeed: 5
   animationSpeed: 1
-  rotateSpeed: 3
+  rotateSpeed: 4
+  useOriginalStartPos: 0
 --- !u!95 &6874504273872078815
 Animator:
   serializedVersion: 7
@@ -100,7 +101,7 @@ Transform:
   m_GameObject: {fileID: 7526340277570614522}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

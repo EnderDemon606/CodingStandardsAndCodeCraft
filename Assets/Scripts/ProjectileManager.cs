@@ -57,6 +57,7 @@ public class ProjectileManager : MonoBehaviour
 
         // Initialize UI display
         GameManager.SetDisplayMaxAmmo(maxAmmo);
+
         ReloadAmmoUI();
     }
 
@@ -142,9 +143,9 @@ public class ProjectileManager : MonoBehaviour
         // Reload ammo UI
         List<Sprite> spriteList = new List<Sprite>();
 
-        foreach (GameObject ammo in loadedAmmo)
+        for (int i = 0; i < loadedAmmo.Count; i++)
         {
-            spriteList.Add(ammo.GetComponent<ThrowableObject>().GetSprite());
+            spriteList.Add(loadedAmmo[i].GetComponent<ThrowableObject>().GetSprite());
         }
 
         GameManager.ReloadAmmoDisplay(spriteList);
