@@ -77,15 +77,15 @@ public abstract class ThrowableObject : MonoBehaviour
 
         // Setup special projectile properties
         OnSetup();
+
+        // Set animation speed
+        if (myAnimator.speed != animationSpeed) myAnimator.speed = animationSpeed;
     }
 
     protected virtual void OnSetup() { }
 
     void OnUpdate()
     {
-        // Set animation speed
-        if (myAnimator.speed != animationSpeed) myAnimator.speed = animationSpeed;
-
         // Switch states
         switch (state)
         {
@@ -186,4 +186,10 @@ public abstract class ThrowableObject : MonoBehaviour
     public Sprite GetSprite() { return GetComponentInChildren<SpriteRenderer>().sprite; }
 
     public List<ProjectileManager.ThrowableObjectTags> GetTags() { return tags; }
+
+    public void PauseAnimation(bool pause)
+    {
+        if (pause) myAnimator.speed = 0;
+        else myAnimator.speed = animationSpeed;
+    }
 }

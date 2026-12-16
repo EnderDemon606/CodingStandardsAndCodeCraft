@@ -15,10 +15,14 @@ public class ProjectileManager : MonoBehaviour
 
     // Objects
     [SerializeField] private List<GameObject> objectPrefabs;
-    [SerializeField] private List<int> objectRepeatWeight;
+    [SerializeField, Range(1,10)] private List<int> objectAppearRate;
 
     // Ammo list
     private List<GameObject> loadedAmmo;
+
+    // Active buffs
+    [SerializeField] private List<GameObject> activeBuffs;
+
 
     // Projectile tags (decide what buffs apply to projectiles)
     public enum ThrowableObjectTags
@@ -27,10 +31,6 @@ public class ProjectileManager : MonoBehaviour
         container
         // Add new tags at the bottom, doing otherwise will shuffle tags on existing objects
     }
-
-    // Active buffs
-    [SerializeField] private List<GameObject> activeBuffs;
-
     void Awake()
     {
         // Subscribe to scene
@@ -44,7 +44,7 @@ public class ProjectileManager : MonoBehaviour
 
         // Set values
         loadedAmmo = new List<GameObject>();
-        repeatAmount = objectRepeatWeight[0];
+        repeatAmount = objectAppearRate[0];
     }
 
     private void Start()
@@ -95,7 +95,7 @@ public class ProjectileManager : MonoBehaviour
             throwCount++;
             if (throwCount >= objectPrefabs.Count) throwCount = 0;
 
-            repeatAmount = objectRepeatWeight[throwCount];
+            repeatAmount = objectAppearRate[throwCount] - 1;
         }
 
         // Select prefab
@@ -120,9 +120,13 @@ public class ProjectileManager : MonoBehaviour
             // Apply projectile buffs
             foreach (GameObject buff in activeBuffs)
             {
-                foreach (ThrowableObjectTags buffTag in buff.GetComponent<ProjectileBuff>().GetApplicableTags())
+                PlayerBuff buffScript = buff.GetComponent<PlayerBuff>();
+
+                foreach (ThrowableObjectTags buffTag in buffScript.GetApplicableTags())
                 {
-                    if (selectedPrefab.GetComponent<ThrowableObject>().GetTags().Contains(buffTag))
+                    ThrowableObject projectileScript = selectedPrefab.GetComponent<ThrowableObject>();
+
+                    if (buffScript.GetBuffTarget() == PlayerBuff.BuffTarget.Projectile && projectileScript.GetTags().Contains(buffTag))
                     {
                         // Apply buff to projectile
                         Instantiate(buff, instantiatedObj.transform);
@@ -150,4 +154,25 @@ public class ProjectileManager : MonoBehaviour
 
         GameManager.ReloadAmmoDisplay(spriteList);
     }
+
+    public void AddBuff(GameObject buffPrefab)
+    {
+        activeBuffs.Add(buffPrefab);
+
+        // Apply buff to player
+        if (buffPrefab.GetComponent<PlayerBuff>().GetBuffTarget() == PlayerBuff.BuffTarget.Player)
+            AddPlayerBuff(buffPrefab);
+    }
+
+    private void AddPlayerBuff(GameObject buffPrefab)
+    {
+        Transform playerTransform = GameManager.FindSceneObject("Player").transform;
+
+        // Apply buff to projectile
+        Instantiate(buffPrefab, playerTransform);
+    }
+
+    public float GetReloadCooldown() { return ammoReloadCooldown; }
+
+    public void SetReloadCooldown(float value) { ammoReloadCooldown = value; }
 }

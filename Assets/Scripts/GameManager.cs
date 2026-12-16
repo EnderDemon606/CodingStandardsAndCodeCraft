@@ -32,6 +32,14 @@ public class GameManager : MonoBehaviour
     public static float score { get; private set; }
     private float oldDeltaTime;
 
+    // State enum
+    public enum GameState
+    {
+        Playing,
+        Selecting
+    }
+    private static GameState gameState;
+
     // Object list
     private static List<GameObject> sceneObjects = new List<GameObject>();
 
@@ -41,23 +49,61 @@ public class GameManager : MonoBehaviour
 
     public delegate void OnUpdate();
     public static event OnUpdate onGameUpdate;
+    public static event OnUpdate onSelectUpdate;
 
     public delegate void OnPlayerInteraction();
     public static OnPlayerInteraction onPlayerDamage;
     public static OnPlayerInteraction onPlayerDeath;
 
     // ------------------------------------------------------------------------------------------------
-    // Scene management
+    // Time management
     // ------------------------------------------------------------------------------------------------
+
+    private void Start()
+    {
+        // Set start state
+        gameState = GameState.Playing;
+    }
 
     // Time management
     private void Update()
     {
-        if (Time.deltaTime != oldDeltaTime) // Prevent the game from invoking update multiple times per frame
-            if (onGameUpdate != null) onGameUpdate.Invoke();
+        // Prevent the game from invoking update multiple times per frame
+        if (Time.deltaTime != oldDeltaTime)
+        {
+            switch (gameState)
+            {
+                case GameState.Playing:
+                    if (onGameUpdate != null) onGameUpdate.Invoke();
+                    break;
+                case GameState.Selecting:
+                    if (onSelectUpdate != null) onSelectUpdate.Invoke();
+                    break;
+            }
+        }
 
         oldDeltaTime = Time.deltaTime;
     }
+
+    // State management
+    public static void SetGameState(GameState state)
+    { 
+        gameState = state;
+
+        // Pause projectiles
+        foreach (GameObject projectile in FindAllSceneObjects("PlayerWeapon"))
+        {
+            bool pause = state != GameState.Playing;
+            projectile.GetComponent<ThrowableObject>().PauseAnimation(pause);
+        }
+
+        if (state == GameState.Selecting)
+            CardManager.ShowCards(true);
+    }
+
+    // ------------------------------------------------------------------------------------------------
+    // Scene management
+    // ------------------------------------------------------------------------------------------------
 
     // Scene objects management
     public static GameObject InstantiateObject(GameObject obj, Transform parent, Vector3 position, Quaternion rotation)
@@ -107,6 +153,21 @@ public class GameManager : MonoBehaviour
         return returnValue;
     }
 
+    public static List<GameObject> FindAllSceneObjects(string tag)
+    {
+        List<GameObject> returnList = new List<GameObject>();
+
+        foreach (GameObject obj in sceneObjects)
+        {
+            if (obj.tag == tag)
+            {
+                returnList.Add(obj);
+            }
+        }
+
+        return returnList;
+    }
+
     public static List<GameObject> GetSceneObjectList() { return sceneObjects; }
 
     // Clear list
@@ -128,5 +189,11 @@ public class GameManager : MonoBehaviour
     public static void ReloadAmmoDisplay(List<Sprite> spriteList)
     {
         FindSceneObject("AmmoUIDisplay").GetComponent<AmmoDisplay>().ReloadDisplay(spriteList);
+    }
+
+    // Buff functions
+    public static void AddBuff(GameObject buffPrefab)
+    {
+        FindSceneObject("ProjectileManager").GetComponent<ProjectileManager>().AddBuff(buffPrefab);
     }
 }
