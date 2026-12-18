@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enableEnemySpawn: 1
   spawnIntervalRange: {x: 1, y: 2}
+  spawnIntervalMultiplierPerLevel: 0.9
   spawnDistance: 5
   enemyTargetPos: {x: 0, y: 0}
   enemyPrefab: {fileID: 2633953693980273669, guid: a4379daccecaadf4984a1f3ddb865d64, type: 3}
@@ -516,7 +517,6 @@ MonoBehaviour:
   requiredKillsForLevel: 3
   killCountReqMultiplier: 1.5
   playerLevel: 0
-  enemyKillCounter: 0
   spriteHpStages:
   - {fileID: -2923051663507723165, guid: f53d9d5e983bb6542a61511885321183, type: 3}
   - {fileID: -1359883126, guid: f53d9d5e983bb6542a61511885321183, type: 3}

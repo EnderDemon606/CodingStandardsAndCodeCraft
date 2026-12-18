@@ -6,14 +6,12 @@ public class InputManager : MonoBehaviour
     // Declare input functions
     private InputAction playerThrow;
     private InputAction cardSelect;
-    private InputAction testButton;
 
     // Declare input events
     public delegate void OnInputTrigger();
 
     public static OnInputTrigger onPlayerThrow;
     public static OnInputTrigger onCardSelect;
-    public static OnInputTrigger onTestButton;
 
     private void Start()
     {
@@ -24,7 +22,6 @@ public class InputManager : MonoBehaviour
         // Bind inputs
         playerThrow = InputSystem.actions.FindAction("PlayerThrow");
         cardSelect = InputSystem.actions.FindAction("CardSelect");
-        testButton = InputSystem.actions.FindAction("TestButton");
     }
 
     private void OnDestroy()
@@ -38,7 +35,6 @@ public class InputManager : MonoBehaviour
     {
         // Check inputs
         if (playerThrow.WasPressedThisFrame()) { if (onPlayerThrow != null) onPlayerThrow.Invoke(); }
-        if (testButton.WasPressedThisFrame()) { if (onTestButton != null) onTestButton.Invoke(); }
     }
 
     private void OnSelectUpdate()

@@ -10,7 +10,7 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private int playerLevel;
 
     // Unadjustable variables
-    [SerializeField] private float enemyKillCounter;
+    private float enemyKillCounter;
     private int maxPlayerHp;
 
     // Player sprites

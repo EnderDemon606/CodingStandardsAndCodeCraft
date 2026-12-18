@@ -5,6 +5,7 @@ public class EnemyManager : MonoBehaviour
     // Adjustable variables
     [SerializeField] private bool enableEnemySpawn;
     [SerializeField] private Vector2 spawnIntervalRange;
+    [SerializeField, Range(0.01f, 1f)] private float spawnIntervalMultiplierPerLevel;
     [SerializeField] private float spawnDistance;
     [SerializeField] private Vector2 enemyTargetPos;
 
@@ -17,11 +18,20 @@ public class EnemyManager : MonoBehaviour
 
     void Awake()
     {
-        // Subscribe to scene
+        // Subscribe
         GameManager.SubscribeToScene(gameObject);
 
-        // Subscribe to update function
         GameManager.onGameUpdate += OnUpdate;
+        GameManager.onPlayerLevelUp += IncreaseSpawnRate;
+    }
+
+    private void OnDestroy()
+    {
+        // Unsubscribe
+        GameManager.UnsubscribeToScene(gameObject);
+
+        GameManager.onGameUpdate -= OnUpdate;
+        GameManager.onPlayerLevelUp -= IncreaseSpawnRate;
     }
 
     private void OnUpdate()
@@ -62,10 +72,5 @@ public class EnemyManager : MonoBehaviour
         GameManager.InstantiateObject(enemyPrefab, transform, spawnPos, transform.rotation);
     }
 
-    private void OnDestroy()
-    {
-        // Unsubscribe from scene
-        GameManager.UnsubscribeToScene(gameObject);
-        GameManager.onGameUpdate -= OnUpdate;
-    }
+    private void IncreaseSpawnRate() { spawnIntervalRange *= spawnIntervalMultiplierPerLevel; }
 }

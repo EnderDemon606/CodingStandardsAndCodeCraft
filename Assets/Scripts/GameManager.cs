@@ -25,9 +25,6 @@ public class GameManager : MonoBehaviour
     // Declarations
     // ------------------------------------------------------------------------------------------------
 
-    // Adjustable variables
-    [SerializeField] public static int playerHp;
-
     // Unadjustable variables
     public static float score { get; private set; }
     private float oldDeltaTime;
