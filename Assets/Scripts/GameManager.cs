@@ -54,6 +54,10 @@ public class GameManager : MonoBehaviour
     public delegate void OnPlayerInteraction();
     public static OnPlayerInteraction onPlayerDamage;
     public static OnPlayerInteraction onPlayerDeath;
+    public static OnPlayerInteraction onPlayerLevelUp;
+
+    public delegate void OnEnemyInteraction();
+    public static OnEnemyInteraction onEnemyKill;
 
     // ------------------------------------------------------------------------------------------------
     // Time management
@@ -96,9 +100,6 @@ public class GameManager : MonoBehaviour
             bool pause = state != GameState.Playing;
             projectile.GetComponent<ThrowableObject>().PauseAnimation(pause);
         }
-
-        if (state == GameState.Selecting)
-            CardManager.ShowCards(true);
     }
 
     // ------------------------------------------------------------------------------------------------

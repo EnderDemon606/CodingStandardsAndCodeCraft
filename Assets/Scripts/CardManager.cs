@@ -29,8 +29,9 @@ public class CardManager : MonoBehaviour
         // Check if buff cards and sprites align
         if (buffPrefabs.Count != buffCardSprites.Count) Debug.LogError("CardManager: Buff prefabs and sprites not matching, add/remove additional instances");
 
-        // Subscribe update event
+        // Subscribe events
         GameManager.onSelectUpdate += OnUpdate;
+        GameManager.onPlayerLevelUp += ShowMenu;
     }
 
     private void OnDestroy()
@@ -89,6 +90,15 @@ public class CardManager : MonoBehaviour
             // Remove buff from selection pool
             availableBuffIndex.RemoveAt(i);
         }
+    }
+
+    private void ShowMenu()
+    {
+        // Change game state
+        GameManager.SetGameState(GameManager.GameState.Selecting);
+
+        // Show cards
+        ShowCards(true);
     }
 
     public static void ResumeGame()

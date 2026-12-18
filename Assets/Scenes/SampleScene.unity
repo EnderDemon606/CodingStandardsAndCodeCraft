@@ -513,6 +513,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerHp: 4
+  requiredKillsForLevel: 3
+  killCountReqMultiplier: 1.5
+  playerLevel: 0
+  enemyKillCounter: 0
   spriteHpStages:
   - {fileID: -2923051663507723165, guid: f53d9d5e983bb6542a61511885321183, type: 3}
   - {fileID: -1359883126, guid: f53d9d5e983bb6542a61511885321183, type: 3}

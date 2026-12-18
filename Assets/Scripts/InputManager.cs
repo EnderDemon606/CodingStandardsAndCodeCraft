@@ -38,7 +38,7 @@ public class InputManager : MonoBehaviour
     {
         // Check inputs
         if (playerThrow.WasPressedThisFrame()) { if (onPlayerThrow != null) onPlayerThrow.Invoke(); }
-        if (testButton.WasPressedThisFrame()) { if (onTestButton != null) onTestButton.Invoke(); GameManager.SetGameState(GameManager.GameState.Selecting); }
+        if (testButton.WasPressedThisFrame()) { if (onTestButton != null) onTestButton.Invoke(); }
     }
 
     private void OnSelectUpdate()

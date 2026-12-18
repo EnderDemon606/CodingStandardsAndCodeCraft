@@ -112,6 +112,9 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Set death animation duration
         deathAniDuration = myParticleSystem.main.duration;
+
+        // Initiate death event
+        if (GameManager.onEnemyKill != null) GameManager.onEnemyKill.Invoke();
     }
 
     private void OnDestroy()
